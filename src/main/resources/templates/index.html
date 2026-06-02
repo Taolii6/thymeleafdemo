@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>入门练习</title>
+</head>
+<body>
+    <h1>我的第一个 Thymeleaf 页面</h1>
+
+    <p th:text="${message}">这里是静态文字（如果直接双击打开 HTML 就能看到我）</p>
+
+    <hr/>
+    
+    <p>1 + 1 = <span th:text="1 + 1"></span></p>
+</body>
+</html>

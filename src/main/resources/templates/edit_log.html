@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title></title>
+</head>
+<body>
+<div th:replace="~{common :: titleSection('日志更新页')}"></div>
+<form th:action="@{/log/update}" th:object="${logForm}" method="post">
+    <input type="hidden" th:field="*{id}" />
+
+    <label>修改内容：</label>
+    <input type="text" th:field="*{content}" />
+
+    <label>修改级别：</label>
+    <select th:field="*{userId}">
+        <option value=1>管理员</option>
+        <option value=3>其他人</option>
+    </select>
+
+    <button type="submit">确认修改</button>
+</form>
+<div th:insert="~{common :: footer}"></div>
+</body>
+</html>

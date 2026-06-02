@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<div th:replace="~{common :: titleSection('日志增加页')}"></div>
+<form th:action="@{/log/save}" th:object="${logForm}" method="post">
+    <label>日志内容：</label>
+    <input type="text" th:field="*{content}" placeholder="请输入日志内容" />
+    
+    <label>对应的账户id：</label>
+    <select th:field="*{userId}">
+        <option value=1>管理员</option>
+        <option value=4>其他人</option>
+    </select>
+
+    <button type="submit">保存提交</button>
+</form>
+
+
+<div th:insert="~{common :: footer}"></div>
+</body>
+</html>

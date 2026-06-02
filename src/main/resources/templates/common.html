@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+
+    <nav th:fragment="titleSection(pageName)" style="background: #333; color: white; padding: 10px;">
+	    <h1 th:text="'当前页面：' + ${pageName}"></h1>
+		<a th:href="@{/dblogs}" style="color: white;">查看日志</a> | 
+	    <a th:href="@{/log/add}" style="color: white;">新增日志</a>
+    </nav>
+
+    <footer th:fragment="footer">
+        <p>© 2026 Ryoku 的练习项目</p>
+    </footer>
+
+</body>
+</html>

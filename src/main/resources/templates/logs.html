@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<div th:replace="~{common :: header}"></div>
+<h2>系统日志列表</h2>
+<div th:insert="~{common :: footer}"></div>
+<table border="1">
+    <thead>
+        <tr>
+            <th>序号</th>
+            <th>日志内容</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="log, iterStat : ${logList}">
+            <td th:text="${iterStat.count}">1</td>
+            <td th:text="${log}">这里是日志内容</td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

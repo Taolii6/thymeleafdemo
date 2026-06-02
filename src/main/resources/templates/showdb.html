@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title></title>
+</head>
+<body>
+<div th:replace="~{common :: titleSection('日志列表页')}"></div>
+<h2>系统日志列表</h2>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>序号</th>
+            <th>日志内容</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="log, iterStat : ${DbList}" th:class="${iterStat.even} ? 'even-row'" th:id="'row-' + ${log.id}">
+            <td th:text="${iterStat.count}">1</td>
+            <td th:text="${log.content}">这里是日志内容</td>
+          <!--   <td><a th:href th:onclick="confirmDelete([[${log.id}]])">删除</a></td> -->
+          	<td>
+          		<button type="button" th:onclick="'deleteLog('+${log.id}+')'">异步删除</button>
+          	</td>
+            <!-- <a th:href="@{/log/delete(id=${log.id})}"onclick="return confirmDelete()">删除</a> -->
+            <td><a th:href="@{/log/edit(id=${log.id})}">修改</a></td>
+        </tr>
+    </tbody>
+</table>
+<div th:insert="~{common :: footer}"></div>
+
+<script>
+function confirmDelete(id) {
+   
+    // 或者直接处理逻辑
+    if(confirm("确定要删除 ID 为 " + id + " 的日志吗？")) {
+        window.location.href = "/log/delete?id=" + id;
+    }
+}
+function deleteLog(logId) {
+    if (!confirm("确定要删除吗？页面不会刷新哦！")) return;
+
+    // 发起 AJAX 请求
+    fetch('/api/log/delete?id=' + logId, {
+        method: 'POST'
+    })
+    .then(response => response.text()) // 获取后台返回的 "success"
+    .then(data => {
+        if (data === 'success') {
+            // 【重点】如果不刷新页面，我们需要手动把这一行从 HTML 里删掉
+            const row = document.getElementById('row-' + logId);
+            row.remove(); 
+            alert("删除成功！数据已从数据库移除。");
+        }
+    })
+    .catch(error => console.error('错误:', error));
+}
+</script>
+</body>
+</html>
